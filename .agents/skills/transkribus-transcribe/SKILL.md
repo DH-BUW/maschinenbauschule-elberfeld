@@ -1,0 +1,24 @@
+---
+name: transkribus-transcribe
+description: Transkribiere und prüfe die Matrikelbücher der Maschinenbauschule Elberfeld-Barmen nach Faksimile und speichere beauftragte Änderungen als zonen- und baselinegebundene PAGE-XML-Versionen in Transkribus.
+---
+
+Prüfe zu Beginn, ob der Transkribus-MCP in der aktuellen Agentensitzung auffindbar ist. Suche im verfügbaren Werkzeugverzeichnis und gegebenenfalls über die Werkzeug-Discovery nach Transkribus-Werkzeugen. Berücksichtige agentenspezifische Präfixe. Eine lokale Serverkonfiguration oder ein installiertes Paket allein belegt keinen verfügbaren MCP-Zugriff.
+
+Ist nach dieser Prüfung kein Transkribus-MCP auffindbar, brich den Transkribus-Arbeitsablauf ab und gib die Fehlermeldung `Fehler: Transkribus-MCP ist in dieser Agentensitzung nicht auffindbar. Bitte den Server verbinden oder aktivieren.` aus. Wechsle in diesem Fall nicht auf direkten REST-Zugriff, die Skript-Anmeldung oder einen Browser als Ersatz.
+
+Ist der MCP vorhanden, prüfe seine Erreichbarkeit durch einen passenden lesenden Aufruf. Melde Authentifizierungs- und Verbindungsfehler mit ihrer konkreten Ursache und beende den betroffenen Ablauf, falls sich der Zugriff nicht herstellen lässt. Ein fehlendes einzelnes Schreibwerkzeug bei ansonsten verfügbarem MCP ist von einem fehlenden MCP zu unterscheiden.
+
+Lies vor der Bearbeitung die [fachlichen Regeln](../../../transkribus/TRANSCRIPTION.md) und für Abruf, Entwurf und Upload die [Skriptanleitung](../../../transkribus/README.md). Pfade in diesen Anweisungen beziehen sich auf den Repo-Stamm. Die beiden Dokumente sind der gemeinsame Kontext für Codex, OpenCode und andere Agenten.
+
+Verwende standardmäßig die Sammlung „Schüler der Maschinenbauschule“ mit der Collection-ID `217025`. Setze bei MCP-Aufrufen `collId: 217025`, sofern der aktuelle Auftrag keine andere Sammlung ausdrücklich nennt. Frage die Sammlungs-ID nicht erneut ab. Als Zielangabe genügen Dokumentname oder Dokument-ID sowie Seite beziehungsweise Seitenbereich. Löse einen Dokumentnamen innerhalb dieser Sammlung mit den verfügbaren MCP-Werkzeugen zur Dokumentauflistung eindeutig zur Dokument-ID auf. Bei mehrdeutigen Treffern kläre das Dokument vor der Bearbeitung. „Band 2“ bezeichnet im bisherigen Projektkontext `Abt-1_Tiefbau_Band-2`, Dokument-ID `1493359`. Bestätige beim Abruf die Zuordnung in der Sammlung. Dokument und Seitenbereich ergeben sich aus dem aktuellen Auftrag.
+
+Bestätige Dokument, Scanposition und Eintragsnummern am Faksimile. Lies bei Neutranskriptionen zuerst das Bild. Verwende einen bildfähigen Agenten oder die verfügbare Bildansicht und Ausschnitte in Originalauflösung. Vorhandene HTR, historische Ortskenntnis und frühere Lesungen dienen dem anschließenden Abgleich.
+
+Nutze den installierten Transkribus-MCP für Sammlungen, Dokumente, Faksimiles und Transkriptionsmetadaten. Rufe die aktuelle Fassung mit `transkribus_page_get_curr_transcript` und das volle Faksimile mit `transkribus_page_get_image` ab. Liefert der MCP die PAGE-XML-Datei ausschließlich als Downloadadresse, lade die konkrete referenzierte Datei direkt herunter. Importiere die lokalen Ergebnisse mit `python3 transkribus/page.py snapshot`. Bewahre Snapshot und Entwürfe unter `transkribus/work/` auf. Erzeuge mit `prepare` aus einem Operationsmanifest den an reale Zellen und Baselines gebundenen Entwurf. Verwende die vorhandenen generischen Skripte. Bei nötigen Erweiterungen verbessere deren Operationen, statt pro Seite API-Code zu kopieren.
+
+Prüfe Text und Layout visuell. Unsicherheiten nach den dokumentierten Konventionen kennzeichnen. Die fachlich offenen Regeln bleiben als vorläufige Konventionen erkennbar.
+
+Prüfe vor dem Schreiben die verfügbaren MCP-Fähigkeiten und die vom Zielendpunkt akzeptierten Body-Formate. Ein JSON-Body kann grundsätzlich auch Layout und Text oder eingebettetes XML enthalten. Leite aus dem JSON-Parameterschema allein keine Unmöglichkeit des Uploads ab. Verwende eine solche Darstellung, wenn ihre serverseitige Verarbeitung dokumentiert oder mit einem beauftragten, geprüften Entwurf nachgewiesen ist. Kennzeichne ungeprüfte Alternativen als offen. Verwende den MCP auch zum Schreiben, sobald er den erforderlichen PAGE-XML-Body vollständig unterstützt. Für die bisherige Lücke beim rohen XML-Upload dient `upload --apply`, wenn die konkrete Seite oder der konkrete Batch beauftragt ist. Seine REST-Lesezugriffe dienen der Versionskontrolle und der Rückprüfung dieses Schreibvorgangs. Beachte bestehende Freigaben im aktuellen Auftrag. Der Skill selbst erteilt keine Freigabe für zusätzliche Seiten. Bei geändertem Ausgangsstand neu abgleichen. Nach einem fehlgeschlagenen POST zuerst Version und Historie prüfen.
+
+Berichte Zielseite, gespeicherte Version und verbleibende Unsicherheiten. Reviews an konkreten Feldern belegen. CER ohne unabhängige Referenz als Schätzung kennzeichnen. Zugangsdaten ausschließlich über die lokale Anmeldung bereitstellen.
