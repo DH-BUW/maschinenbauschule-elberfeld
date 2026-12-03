@@ -35,13 +35,60 @@ header.nav-header nav li.not-active {
   opacity: 0.75;
 }
 
-nav.index-nav {
-  border-bottom: 1px solid var(--primary);
-  margin-bottom: 1.5rem;
+.schueler-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-h3.index-subheader {
-  margin-bottom: 1rem;
+.schueler-filter[hidden],
+#schueler-table tr[hidden] {
+  display: none;
+}
+
+.schueler-filter :is(label, input, select, button) {
+  margin-bottom: 0;
+}
+
+.schueler-filter :is(input, select) {
+  display: block;
+  width: 100%;
+}
+
+.schueler-table-scroll {
+  overflow-x: auto;
+}
+
+#schueler-table {
+  width: 100%;
+  min-width: 44rem;
+}
+
+#schueler-table thead th {
+  white-space: nowrap;
+}
+
+.schueler-sort {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.schueler-sort:is(:hover, :focus-visible),
+#schueler-table th[aria-sort] .schueler-sort {
+  background: var(--primary);
+  color: var(--primary-inverse);
 }
 
 li:has(a) {

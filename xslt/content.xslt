@@ -349,10 +349,15 @@
         <xsl:param name="stylesheets" as="xs:string"/>
         <xsl:variable name="surnames" as="element(tei:surname)*" select="
             map:for-each($data, function ($_, $value) {
-                    $value//tei:persName/tei:surname
+                    $value//tei:persName[@type = 'student']/tei:surname
                 })"/>
-        <xsl:variable name="persons-list" as="map(xs:string, map(xs:string, item()))"
-            select="persons:generate-list-entries($surnames, $context)"> </xsl:variable>
+        <xsl:variable name="persons-table" as="map(xs:string, map(xs:string, item()))"
+            select="persons:generate-table-entries($surnames, $context)"/>
+        <xsl:variable name="table-script" as="element(html:script)">
+            <script defer="defer" src="{path:get-relative-path($context, path:join((
+                path:extract-filename-and-dir($stylesheets)?dir, 'schueler.js'
+            )))}"/>
+        </xsl:variable>
         <xsl:call-template name="html-components:create-page">
             <xsl:with-param name="page-head"
                 select="html-components:create-head($page-title, $context, $stylesheets)"/>
@@ -360,55 +365,59 @@
                 select="html-components:create-header-with-nav($page-title, $output-dir, $context, $pages)"/>
             <xsl:with-param name="content" as="element(html:main)">
                 <main class="container">
-                    <h2>Verzeichnis der Schüler</h2>
-                    <nav class="index-nav">
-                        <ul>
-                            <xsl:for-each-group select="$surnames"
-                                group-by="substring(., 1, 1) => upper-case()">
-                                <xsl:sort select="current-grouping-key()"/>
-                                <li title="Gehe zu '{current-grouping-key()}'">
-                                    <a href="#{current-grouping-key()}">
-                                        <xsl:value-of select="current-grouping-key()"/>
-                                    </a>
-                                </li>
-                            </xsl:for-each-group>
-                        </ul>
-                    </nav>
-                    <section class="list-of-persons">
-                        <xsl:for-each-group select="$surnames"
-                            group-by="substring(., 1, 1) => upper-case()">
-                            <xsl:sort select="current-grouping-key()"/>
-                            <h3 class="index-subheader" id="{current-grouping-key()}">
-                                <xsl:value-of select="current-grouping-key()"/>
-                            </h3>
-                            <ul>
-                                <xsl:for-each select="current-group()">
-                                    <xsl:sort select="."/>
-                                    <xsl:sequence select="
-                                        map:get(
-                                            $persons-list,
-                                            generate-id(.)
-                                        )
-                                        => map:get('entry')"
-                                        />
+                    <h2 id="schueler-heading">Verzeichnis der Schüler</h2>
+                    <form id="schueler-filter" class="schueler-filter" aria-label="Schülerverzeichnis filtern" hidden="hidden">
+                        <label for="schueler-suche">Alle Spalten durchsuchen
+                            <input id="schueler-suche" name="suche" type="search"/>
+                        </label>
+                        <label for="schueler-geburtsort">Geburtsort
+                            <select id="schueler-geburtsort" name="geburtsort">
+                                <option value="">Alle Geburtsorte</option>
+                            </select>
+                        </label>
+                        <label for="schueler-eintrittsjahr">Eintrittsjahr
+                            <select id="schueler-eintrittsjahr" name="eintrittsjahr">
+                                <option value="">Alle Eintrittsjahre</option>
+                            </select>
+                        </label>
+                        <button type="button" class="secondary" id="schueler-reset">Zurücksetzen</button>
+                    </form>
+                    <p id="schueler-treffer" role="status" hidden="hidden"></p>
+                    <div class="schueler-table-scroll" role="region" aria-labelledby="schueler-heading" tabindex="0">
+                        <table id="schueler-table" aria-labelledby="schueler-heading">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nachname</th>
+                                    <th scope="col">Vorname</th>
+                                    <th scope="col">Geburtsdatum</th>
+                                    <th scope="col">Geburtsort</th>
+                                    <th scope="col">Eintritt</th>
+                                    <th scope="col">Lfd. Nr.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <xsl:for-each select="$surnames">
+                                    <xsl:sort select="normalize-space(.)" lang="de"/>
+                                    <xsl:sort select="string-join(../tei:forename ! normalize-space(.), ' ')" lang="de"/>
+                                    <xsl:sequence select="$persons-table(generate-id(.))?row"/>
                                 </xsl:for-each>
-                            </ul>
-                        </xsl:for-each-group>
-                    </section>
+                            </tbody>
+                        </table>
+                    </div>
                 </main>
             </xsl:with-param>
             <xsl:with-param name="footer"
-                select="html-components:create-footer($context, $img-path)"/>
+                select="html-components:create-footer($context, $img-path, $table-script)"/>
         </xsl:call-template>
         <!-- Create a new subpage for each person -->
-        <xsl:for-each select="$persons-list => map:keys()">
+        <xsl:for-each select="$persons-table => map:keys()">
             <xsl:call-template name="create-page">
                 <xsl:with-param name="context"
-                    select="$persons-list => map:get(.) => map:get('file')" as="xs:string"/>
+                    select="$persons-table(.)?file" as="xs:string"/>
                 <xsl:with-param name="data" select="$data" as="map(xs:string, document-node())"/>
                 <xsl:with-param name="img-path" select="$img-path" as="xs:string"/>
                 <xsl:with-param name="output-dir" select="$output-dir" as="xs:string"/>
-                <xsl:with-param name="page" select="$persons-list => map:get(.) => map:get('page')"
+                <xsl:with-param name="page" select="$persons-table(.)?page"
                                 as="element(pages:page)"/>
                 <xsl:with-param name="pages" select="$page/ancestor::pages:pages"
                                 as="element(pages:pages)"/>
@@ -441,7 +450,7 @@
         <xsl:param name="stylesheets" as="xs:string"/>
         <xsl:variable name="surname" as="element(tei:surname)" select="
             map:for-each($data, function ($_, $value) {
-                    $value//tei:persName/tei:surname
+                    $value//tei:persName[@type = 'student']/tei:surname
                 })
             => filter(
                 function ($i) {
