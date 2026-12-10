@@ -53,10 +53,9 @@
         <xsl:param name="pages" as="element(pages:pages)"/>
         <xsl:sequence>
             <header class="container nav-header">
-                <a href="{path:get-relative-path($context-file, path:join(($output-dir, 'index.html')))}" title="Zur Startseite">
-                    <h1>
-                        <xsl:value-of select="$title"/>
-                    </h1>
+                <a class="site-brand" href="{path:get-relative-path($context-file, path:join(($output-dir, 'index.html')))}" title="Zur Startseite">
+                    <img src="{path:get-relative-path($context-file, path:join(($output-dir, 'static', 'images', 'site-logo.svg')))}" alt=""/>
+                    <h1><xsl:value-of select="$title"/></h1>
                 </a>
                 <nav>
                     <ul>
@@ -87,13 +86,18 @@
         <xsl:param name="current-page" as="element(pages:page)"/>
         <xsl:variable name="page-path" as="xs:string" select="path:construct-file-name($current-page, $path-base)"/>
         <xsl:sequence>
+            <xsl:variable name="link-title" as="xs:string" select="
+                if ($current-page/@key = 'baende') then 'Originale Bilder'
+                else if ($current-page/@key = 'schueler') then 'Interaktive Tabelle'
+                else if ($current-page/@key = 'geburtsorte') then 'Interaktive Karte'
+                else string($current-page/@name)"/>
             <xsl:choose>
                 <xsl:when test="$current-page/pages:page">
-                    <li role="list" dir="rtl">
-                        <a href="#" aria-haspopup="listbox">
+                    <li class="nav-dropdown">
+                        <a href="{if ($current-page/@key = 'daten') then path:get-relative-path($context-file, path:join(($page-path, 'index.html'))) else '#'}" title="{$link-title}" aria-haspopup="true">
                             <xsl:value-of select="$current-page/@name"/>
                         </a>
-                        <ul role="listbox">
+                            <ul>
                             <xsl:for-each select="$current-page/pages:page">
                                 <xsl:sequence select="html-components:create-nav-entry($page-path, $context-file, .)"/>
                             </xsl:for-each>
@@ -112,7 +116,7 @@
                 </xsl:when>
                 <xsl:otherwise>
                     <li>
-                        <a href="{path:get-relative-path($context-file, $page-path)}" title="{$current-page/@name}">
+                        <a href="{path:get-relative-path($context-file, $page-path)}" title="{$link-title}">
                             <xsl:value-of select="$current-page/@name"/>
                         </a>
                     </li>

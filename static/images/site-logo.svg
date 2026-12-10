@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Maschinenbauschule Elberfeld</title>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#546e7a"/>
+  <path d="M14 47V17h8l10 14 10-14h8v30h-9V31L32 44 23 31v16z" fill="#fff"/>
+  <path d="M14 52h36" stroke="#f4b942" stroke-linecap="round" stroke-width="3"/>
+</svg>

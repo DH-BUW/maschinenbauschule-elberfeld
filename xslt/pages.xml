@@ -3,21 +3,22 @@
 <pages xmlns="http://www.dh.uni-wuppertal/ns/schueler/pages">
     <page key="/" name="index"/>
     <page key="baende" name="Bände">
-        <page key="1_1" name="Band 1,1" data-src="Abt-1_Tiefbau_Band-1.xml"/>
+        <page key="1_1" name="Band 1,1" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="band-1-1"/>
         <page key="1_2" name="Band 1,2" menu-only="true"/>
         <page key="2_1" name="Band 2,1" menu-only="true"/>
+        <page key="2_2" name="Band 2,2" menu-only="true"/>
         <page key="3_1" name="Band 3,1" menu-only="true"/>
         <page key="3_2" name="Band 3,2" menu-only="true"/>
     </page>
     <page key="schueler" name="Schüler" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-    <page key="geburtsorte" name="Geburtsorte" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-    <page key="uebersichten" name="Übersichten">
-        <page key="studienverlaeufe" name="Studienverläufe" data-src="Abt-1_Tiefbau_Band-1.xml"/>
+    <page key="geburtsorte" name="Orte" data-src="Abt-1_Tiefbau_Band-1.xml"/>
+    <page key="daten" name="Daten">
+        <page key="studienverlaeufe" name="Studienverläufe" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="statistik"/>
         <page key="konfessionen" name="Konfessionen" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-        <page key="geburtsjahre" name="Geburtsjahre" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-        <page key="vaeterberufe" name="Väterberufe" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-        <page key="vorbildung" name="Vorbildung" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-        <page key="wohnorte" name="Wohnorte" data-src="Abt-1_Tiefbau_Band-1.xml"/>
+        <page key="geburtsjahre" name="Geburtsjahre" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="statistik"/>
+        <page key="vaeterberufe" name="Väterberufe" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="statistik"/>
+        <page key="vorbildung" name="Vorbildung" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="statistik"/>
+        <page key="wohnorte" name="Wohnorte" data-src="Abt-1_Tiefbau_Band-1.xml" dynamic-view="statistik"/>
     </page>
     <page key="about" name="About"/>
 </pages>

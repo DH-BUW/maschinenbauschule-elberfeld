@@ -56,6 +56,18 @@
                 <xsl:variable name="context-path" as="xs:string" select="$file-context"/>
                 <xsl:message
                     select="'Page **' || $page/@key || '** has subpages and will be a directory'"/>
+                <xsl:if test="$self[@name = $page/@key] or $self[@name = $page/@name]">
+                    <xsl:call-template name="create-page">
+                        <xsl:with-param name="context" select="path:join(($file-context, 'index.html'))" as="xs:string"/>
+                        <xsl:with-param name="data" select="$data-loaded" as="map(xs:string, document-node())"/>
+                        <xsl:with-param name="img-path" select="$img-path" as="xs:string"/>
+                        <xsl:with-param name="output-dir" select="$output-dir" as="xs:string"/>
+                        <xsl:with-param name="page" select="$page" as="element(pages:page)"/>
+                        <xsl:with-param name="pages" select="$page/ancestor::pages:pages" as="element(pages:pages)"/>
+                        <xsl:with-param name="page-title" select="$page-title" as="xs:string"/>
+                        <xsl:with-param name="stylesheets" select="$stylesheets" as="xs:string"/>
+                    </xsl:call-template>
+                </xsl:if>
                 <xsl:for-each select="$page/pages:page">
                     <xsl:call-template name="create-pages">
                         <xsl:with-param name="page" as="element(pages:page)" select="."/>

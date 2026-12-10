@@ -107764,7 +107764,7 @@
                   </place>
                   <place xml:id="place-69051122">
                         <placeName>Basel Schweiz</placeName>
-                        <geo cert="mid">30.7333 -91.3333</geo>
+                        <geo cert="mid">47.558108 7.587826</geo>
                   </place>
                   <place xml:id="place-89135105">
                         <placeName>Bechterdissen Amt Oerlinghausen</placeName>
@@ -107790,7 +107790,7 @@
                   </place>
                   <place xml:id="place-86302914">
                         <placeName>Berlin</placeName>
-                        <geo cert="low">41.3167 -82.4833</geo>
+                        <geo cert="low">52.517389 13.395131</geo>
                   </place>
                   <place xml:id="place-89335662">
                         <placeName>Beyenburg</placeName>
@@ -107809,7 +107809,7 @@
                   </place>
                   <place xml:id="place-95087786">
                         <placeName>Bochum</placeName>
-                        <geo cert="low">-23.2833 29.1167</geo>
+                        <geo cert="low">51.481811 7.219664</geo>
                   </place>
                   <place xml:id="place-35545534">
                         <placeName>Bockenheim</placeName>
@@ -107838,14 +107838,14 @@
                   </place>
                   <place xml:id="place-63949050">
                         <placeName>Braunschweig</placeName>
-                        <geo cert="low">-32.7833 27.3833</geo>
+                        <geo cert="low">52.264658 10.523607</geo>
                   </place>
                   <place xml:id="place-97922241">
                         <placeName>Bremen</placeName>
                   </place>
                   <place xml:id="place-35774658">
                         <placeName>Breslau</placeName>
-                        <geo cert="low">42.35 -97.6833</geo>
+                        <geo cert="low">51.126311 16.978196</geo>
                   </place>
                   <place xml:id="place-13545503">
                         <placeName>Broich</placeName>
@@ -107924,7 +107924,7 @@
                   <place xml:id="place-26465824">
                         <placeName>Coburg</placeName>
                         <region>Sachsen-Coburg-Gothe</region>
-                        <geo cert="mid">37.2 -85.3333</geo>
+                        <geo cert="mid">50.258223 10.964561</geo>
                   </place>
                   <place xml:id="place-69997527">
                         <placeName>Cörbecke</placeName>
@@ -107960,7 +107960,7 @@
                   </place>
                   <place xml:id="place-19868952">
                         <placeName>Darmstadt</placeName>
-                        <geo cert="low">38.3167 -89.7167</geo>
+                        <geo cert="low">49.872775 8.651177</geo>
                   </place>
                   <place xml:id="place-23605282">
                         <placeName>Deezbüll</placeName>
@@ -108044,7 +108044,7 @@
                   <place xml:id="place-6454246">
                         <placeName>Elberfeld</placeName>
                         <settlement type="district">Kreis Elberfeld</settlement>
-                        <geo cert="mid">38.15 -87.4333</geo>
+                        <geo cert="mid">51.249070 7.151407</geo>
                   </place>
                   <place xml:id="place-69704108">
                         <placeName>Eller Düsseldorf</placeName>
@@ -108073,7 +108073,7 @@
                   <place xml:id="place-47871970">
                         <placeName>Enger</placeName>
                         <settlement type="district">Kreis Herford</settlement>
-                        <geo cert="mid">44.95 -122.8667</geo>
+                        <geo cert="mid">52.139402 8.558882</geo>
                   </place>
                   <place xml:id="place-17274700">
                         <placeName>Eppenhausen</placeName>
@@ -108105,7 +108105,7 @@
                   </place>
                   <place xml:id="place-67262670">
                         <placeName>Essen</placeName>
-                        <geo cert="low">41.7833 -96.4833</geo>
+                        <geo cert="low">51.458224 7.015817</geo>
                   </place>
                   <place xml:id="place-41473645">
                         <placeName>Finstingen bei Saarburg</placeName>
@@ -108306,7 +108306,7 @@
                   </place>
                   <place xml:id="place-50290413">
                         <placeName>Hannover</placeName>
-                        <geo cert="low">47.1 -101.4167</geo>
+                        <geo cert="low">52.374478 9.738553</geo>
                   </place>
                   <place xml:id="place-25665296">
                         <placeName>Hardtbach</placeName>
@@ -108350,7 +108350,7 @@
                   <place xml:id="place-93504021">
                         <placeName>Hilden</placeName>
                         <settlement type="district">Kreis Düsseldorf</settlement>
-                        <geo cert="mid">30.05 -81.4333</geo>
+                        <geo cert="mid">51.167442 6.930727</geo>
                   </place>
                   <place xml:id="place-60130028">
                         <placeName>Hoboken</placeName>
@@ -108610,7 +108610,7 @@
                   </place>
                   <place xml:id="place-4790683">
                         <placeName>Minden</placeName>
-                        <geo cert="low">40.4833 -98.9333</geo>
+                        <geo cert="low">52.288105 8.916885</geo>
                   </place>
                   <place xml:id="place-74518628">
                         <placeName>Moers</placeName>
@@ -108955,7 +108955,7 @@
                   <place xml:id="place-97300600">
                         <placeName>Siegen</placeName>
                         <settlement type="district">Kreis Siegen</settlement>
-                        <geo cert="mid">30.3667 -91.0667</geo>
+                        <geo cert="mid">50.875118 8.025613</geo>
                   </place>
                   <place xml:id="place-72131555">
                         <placeName>Siegmar</placeName>
@@ -109141,7 +109141,7 @@
                   </place>
                   <place xml:id="place-95648746">
                         <placeName>Wald, Kr. Solingen</placeName>
-                        <geo cert="mid">-48.8 -74.616667</geo>
+                        <geo cert="mid">51.183588 7.041539</geo>
                   </place>
                   <place xml:id="place-60569328">
                         <placeName>Waltrop</placeName>
@@ -109267,12 +109267,12 @@
                   </place>
                   <place xml:id="place-61920132">
                         <placeName>Witten an der Ruhr Arnsberg</placeName>
-                        <geo cert="mid">43.4333 -100.0667</geo>
+                        <geo cert="mid">51.437017 7.335124</geo>
                   </place>
                   <place xml:id="place-53990804">
                         <placeName>Witten</placeName>
                         <settlement type="district">Kreis Witten</settlement>
-                        <geo cert="mid">43.4333 -100.0667</geo>
+                        <geo cert="mid">51.437017 7.335124</geo>
                   </place>
                   <place xml:id="place-77754975">
                         <placeName>Wülfrath (Krs Mettmann)</placeName>
