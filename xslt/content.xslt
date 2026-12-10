@@ -160,7 +160,7 @@
                     Zu den Vorgängereinrichtungen der <a href="https://www.uni-wuppertal.de/">Bergischen Universität Wuppertal (BUW)</a> gehört die zunächst
                     <i>königliche Maschinenbauschule</i> in zunächst <i>Elberfeld Barmen</i>, später Wuppertal.
                     Von dieser Anstalt sind insgesamt sechs Bände (Matrikel) überliefert, die sich heute im Archiv der BUW befinden.
-                    <a href="{path:get-relative-path($context, $pages//pages:page[@name = 'About']/@key)}" title="Über das Projekt">Mehr erfahren</a>
+                    <a href="{path:get-relative-path($context, path:construct-file-name($pages/pages:page[@key = 'about'], $output-dir))}" title="Über das Projekt">Mehr erfahren</a>
                 </p>
                 <div class="img-card-grid">
                     <xsl:for-each select="array:flatten($volumes)">

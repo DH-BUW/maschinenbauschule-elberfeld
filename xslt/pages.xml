@@ -11,12 +11,12 @@
     </page>
     <page key="schueler" name="Schüler" data-src="Abt-1_Tiefbau_Band-1.xml"/>
     <page key="geburtsorte" name="Orte" data-src="Abt-1_Tiefbau_Band-1.xml"/>
-    <page key="uebersichten" name="Übersichten">
+    <page key="uebersichten" name="Weiteres">
         <page key="studienverlaeufe" name="Studienverläufe" data-src="Abt-1_Tiefbau_Band-1.xml"/>
         <page key="konfessionen" name="Konfessionen" data-src="Abt-1_Tiefbau_Band-1.xml"/>
         <page key="geburtsjahre" name="Geburtsjahre" data-src="Abt-1_Tiefbau_Band-1.xml"/>
         <page key="vaeterberufe" name="Väterberufe" data-src="Abt-1_Tiefbau_Band-1.xml"/>
         <page key="vorbildung" name="Vorbildung" data-src="Abt-1_Tiefbau_Band-1.xml"/>
     </page>
-    <page key="about" name="About"/>
+    <page key="about" name="Über dieses Projekt"/>
 </pages>
