@@ -2,6 +2,10 @@
 
 Dies ist das Repository für die Digitalisierung, Erschließung, Transkription und ggf. Publikation (kurz:Datafizierung) der Schülerverzeichnisse der Maschinenbauschule Elberfeld, wie sie als Archivalien im Universitätsarchiv Wuppertal vorliegen.
 
+# Zwischenpublikation #
+
+https://dh-buw.github.io/maschinenbauschule-elberfeld/ 
+
 ## Zugang zur Transkribus Collection
 
 - die collection ist in der standalone-Version und im Browser (https://app.transkribus.eu/collection/217025) zugänglich
